@@ -9,12 +9,13 @@
     "clean-map": "rimraf BuildTask/**/*.map",
     "lint": "tslint -c tslint.json BuildTask\\RegexMatchReplace\\**\\*.ts",
     "compile": "npm run lint && tsc --project ./BuildTask",
-    "move-npm": "mkdirp dist/BuildTask/RegexMatchReplace && copyfiles \"./package.json\" dist/BuildTask/RegexMatchReplace",
+    "move-npm": "mkdirp dist/BuildTask/RegexMatchReplace && copyfiles \"./package.json\" \"./package-lock.json\" dist/BuildTask/RegexMatchReplace",
     "move-task": "copyfiles \"./BuildTask/RegexMatchReplace/**/!(*.ts)\" dist",
     "restore-prod": "pushd \"dist/BuildTask/RegexMatchReplace\" && npm install --only=production && popd",
     "build": "npm run move-npm && npm run restore-prod && npm run lint && npm run compile && npm run move-task",
     "build-clean": "npm run clean && npm run build",
-    "publish-local": "tfx build tasks upload --task-path ./dist/BuildTask/RegexMatchReplace"
+    "publish-local": "tfx build tasks upload --task-path ./dist/BuildTask/RegexMatchReplace",
+    "test": "node --test test/task.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -36,17 +37,16 @@
   },
   "homepage": "https://github.com/kasunkv/regex-match-replace-vsts-task#readme",
   "dependencies": {
-    "@sentry/node": "^4.1.1",
-    "vsts-task-lib": "^2.1.0"
+    "azure-pipelines-task-lib": "^5.283.3"
   },
   "devDependencies": {
-    "@types/node": "^8.0.47",
+    "@types/node": "^16.18.126",
     "@types/q": "^1.0.6",
     "copyfiles": "^1.2.0",
     "rimraf": "^2.6.2",
     "tslint": "^5.8.0",
     "tslint-eslint-rules": "^4.1.1",
     "tslint-microsoft-contrib": "^5.0.1",
-    "typescript": "^2.5.3"
+    "typescript": "^5.9.3"
   }
 }

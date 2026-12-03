@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/AArnott/vso-agent-tasks/9b41d803a/tasks.schema.json",
-    "id": "86e3367d-c1d2-40a3-ab67-abd1924ce49f",
+    "id": "bd0c2a1b-0052-43d8-9783-9b5b00193952",
     "name": "RegExMatchReplace",
     "friendlyName": "RegEx Match & Replace",
     "description": "Visual Studio Team Services Task to replace file content with a regex match",
@@ -16,8 +16,8 @@
     ],
     "author": "Kasun Kodagoda",
     "version": {
-        "Major": 1,
-        "Minor": 0,
+        "Major": 2,
+        "Minor": 2,
         "Patch": 0
     },
     "demands": [],
@@ -85,7 +85,15 @@
     ],
     "instanceNameFormat": "RegEx Match & Replace",
     "execution": {
-        "Node": {
+        "Node16": {
+            "target": "regexMatchReplace.js",
+            "argumentFormat": ""
+        },
+        "Node20_1": {
+            "target": "regexMatchReplace.js",
+            "argumentFormat": ""
+        },
+        "Node24": {
             "target": "regexMatchReplace.js",
             "argumentFormat": ""
         }
